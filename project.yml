@@ -1,0 +1,56 @@
+name: Sonora
+options:
+  bundleIdPrefix: com.example
+  deploymentTarget:
+    iOS: "15.0"
+  developmentLanguage: ru
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    MARKETING_VERSION: "2.3"
+    CURRENT_PROJECT_VERSION: "1"
+    DEVELOPMENT_TEAM: ""            # ВПИШИТЕ свой Team ID (Apple Developer), иначе подписывайте в Xcode
+    CODE_SIGN_STYLE: Automatic
+targets:
+  Sonora:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources
+      - path: Resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.sonora     # ЗАМЕНИТЕ на свой уникальный идентификатор
+        PRODUCT_NAME: Sonora
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+    info:
+      path: Info.plist
+      properties:
+        CFBundleDisplayName: Sonora
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        LSRequiresIPhoneOS: true
+        UILaunchScreen:
+          UIColorName: LaunchBg
+          UIImageName: LaunchLogo
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        UIRequiredDeviceCapabilities: [arm64]
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        UISupportedInterfaceOrientations~ipad: [UIInterfaceOrientationPortrait, UIInterfaceOrientationPortraitUpsideDown, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        NSCameraUsageDescription: "Камера нужна для видеозвонков, видеосообщений (кружков) и фото в чатах."
+        NSMicrophoneUsageDescription: "Микрофон нужен для звонков, голосовых сообщений и видеосообщений."
+        NSPhotoLibraryUsageDescription: "Доступ к фото нужен, чтобы отправлять изображения и видео в чатах и менять аватар."
+        NSFaceIDUsageDescription: "Face ID используется для необязательной блокировки приложения."
+        ITSAppUsesNonExemptEncryption: false
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+schemes:
+  Sonora:
+    build:
+      targets:
+        Sonora: all
+    archive:
+      config: Release
