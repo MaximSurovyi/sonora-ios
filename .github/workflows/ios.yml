@@ -1,0 +1,24 @@
+name: Build iOS (unsigned IPA)
+on:
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen
+      - run: xcodegen generate
+      - run: |
+          xcodebuild -project Sonora.xcodeproj -scheme Sonora -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' -archivePath build/Sonora.xcarchive \
+            archive CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=""
+      - run: |
+          mkdir -p build/Payload
+          cp -R build/Sonora.xcarchive/Products/Applications/Sonora.app build/Payload/
+          cd build && zip -qry Sonora-unsigned.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Sonora-unsigned-ipa
+          path: build/Sonora-unsigned.ipa
