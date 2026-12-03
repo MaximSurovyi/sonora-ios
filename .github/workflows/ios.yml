@@ -5,9 +5,9 @@ on:
     branches: [main]
 jobs:
   build:
-    runs-on: macos-13
+    runs-on: macos-26
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: brew install xcodegen
       - run: xcodegen generate
       - run: |
@@ -18,7 +18,7 @@ jobs:
           mkdir -p build/Payload
           cp -R build/Sonora.xcarchive/Products/Applications/Sonora.app build/Payload/
           cd build && zip -qry Sonora-unsigned.ipa Payload
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: Sonora-unsigned-ipa
           path: build/Sonora-unsigned.ipa
